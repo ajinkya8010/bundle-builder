@@ -192,6 +192,15 @@ class BundleBuilder {
             this.ctaText.textContent = remaining === this.minItemsForDiscount 
                 ? 'Add 3 Items to Proceed'
                 : `Add ${remaining} Item${remaining > 1 ? 's' : ''} to Proceed`;
+            this.addToBundleButtons.forEach(btn => {
+                if (!btn.classList.contains('added')) {
+                    btn.disabled = false;
+                }
+            });
+
+        const ctaArrow = document.querySelector('#bundle-cta .cta-arrow');
+        ctaArrow.src = 'assets/icons/CaretRight.svg';
+        ctaArrow.alt = 'Enable State Icon';
         }
     }
     
